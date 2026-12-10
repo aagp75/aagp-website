@@ -653,6 +653,7 @@ Wrapper Class
         display: block;
         padding: 10px 15px;
         white-space: nowrap;
+		text-align: left;
     }
 
     /* Hover trigger (desktop) */
