@@ -59,3 +59,41 @@
 	background-color: #337ab7;
 	color: #ffffff;
 }
+
+
+/* Contact form submission status */
+
+#form-status {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+}
+
+#form-status:empty {
+    display: none;
+}
+
+/* Sending message */
+
+.form-status-sending {
+    background-color: #fff3cd;
+    color: #664d03;
+    border: 1px solid #ffecb5;
+}
+
+/* Submission confirmation */
+
+.form-status-success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #badbcc;
+}
+
+/* Disabled submit button */
+
+#submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
