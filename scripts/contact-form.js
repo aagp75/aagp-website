@@ -32,7 +32,7 @@ responseFrame.addEventListener("load", function () {
 
 	// Display confirmation.
 	formStatus.textContent =
-		"Thank you! Your message has been submitted.";
+		"Thank you! Your message has been submitted.  Someone will be in contact with you shortly";
 
 	formStatus.className = "form-status-success";
 
