@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Contact Us</title> 
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    <meta charset="UTF-8">
+
+    <link rel="stylesheet" href="css/styles.css">
+	<link rel="stylesheet" href="css/contact-form.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <script src="scripts/menu.js" defer="defer"></script>
+	
+    
+</head>
+
+
+
+<body>
+    <div id="wrapper">
+        <header>
+            <a href="./"><img src="images/header/top_logo.png" alt="Site Logo" id="top_logo"></a>
+
+            <div class="header-links">
+                <a href="">Contact Us</a>
+            </div>
+
+            <button class="btn-menu">&#9776;</button>
+        </header>     
+
+        <nav>
+            <ul>
+                <li><a href="./">Home</a></li>
+                <li class="dropdown">
+                    <a href="who-we-are.html">Who We Are</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="history.html">History</a></li>
+                        <li><a href="background.html">Background</a></li>
+                    </ul>
+                </li>
+				<li><a href="get-involved.html">Get Involved</a></li>
+                <li class="dropdown">
+                    <a href="resources/">Resources</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="resources/quick-links/">Quick Links</a></li>
+						<li><a href="resources/employment-opportunities/">Employment Opportunities</a></li>
+						<li><a href="resources/map-gallery/">Map Gallery</a></li>
+                        <li><a href="resources/toolbox/">Toolbox</a></li>
+                        <li><a href="resources/training-materials/">Training Materials</a></li>
+                        <li><a href="resources/esri-canada/AAGP_EsriTraining_Promo.pdf">Esri Canada Training Discount</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <main>
+		
+		  <h1>Contact Us</h1>
+		  
+		  <form
+			  id="contact-form"
+			  action="https://script.google.com/macros/s/AKfycbyLe1pPtiqA7jOUMgSGehLAxz-XVI4vHFPzsbMFCMIxwbIn8-hbc9k7dQoFnkntArCrbQ/exec"
+			  method="POST"
+			  target="contact-response">
+
+			  <div class="input-label-group">
+				  <label for="name">Name:</label>
+				  <input
+					  type="text"
+					  name="name"
+					  id="name"
+					  maxlength="100"
+					  required>
+			  </div>
+
+			  <div class="input-label-group">
+				  <label for="email">E-mail Address:</label>
+				  <input
+					  type="email"
+					  name="email"
+					  id="email"
+					  maxlength="254"
+					  required>
+			  </div>
+
+			  <div class="input-label-group long-label">
+				  <label for="message">Message:</label>
+				  <textarea
+					  name="message"
+					  id="message"
+					  maxlength="5000"
+					  rows="6"
+					  required></textarea>
+			  </div>
+
+			  <!-- Basic spam protection -->
+			  <div class="contact-honeypot" aria-hidden="true">
+				  <label for="website">Leave this field empty:</label>
+				  <input
+					  type="text"
+					  name="website"
+					  id="website"
+					  tabindex="-1"
+					  autocomplete="off">
+			  </div>
+
+			  <br>
+
+			  <input type="submit" id="submit-btn" value="Submit">
+
+			  <p id="form-status" role="status" aria-live="polite"></p>
+
+		  </form>
+
+		  <iframe
+			  name="contact-response"
+			  id="contact-response"
+			  title="Contact form response"
+			  hidden>
+		  </iframe>
+
+        </main>
+
+
+        <footer>
+		
+            <div class="footer-top">
+            </div>
+
+            <!-- Bottom row links -->
+            <div class="footer-bottom-links">
+                <a href="./">Home</a>
+                <span>|</span>
+                <a href="">Contact Us</a>
+                <span>|</span>
+                <a href="privacy.html">Privacy</a>
+				<span>|</span>
+				<a href="site-map.html">Site Map</a>
+            </div>
+
+        </footer>
+
+
+    </div>
+    
+</body>
+</html>
