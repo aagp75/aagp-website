@@ -87,8 +87,11 @@
 
 .form-status-success {
     background-color: #d1e7dd;
-    color: #0f5132;
     border: 1px solid #badbcc;
+	color: #cc0000 !important;
+	font-weight: bold;
+    font-size: 16px;
+    margin-top: 15px;
 }
 
 /* Disabled submit button */
