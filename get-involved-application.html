@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>AAGP Member Application</title> 
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    <meta charset="UTF-8">
+
+    <link rel="stylesheet" href="css/styles.css">
+	<link rel="stylesheet" href="css/contact-form.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <script src="scripts/menu.js" defer="defer"></script>
+	<script src="scripts/contact-form.js" defer="defer"></script>
+	
+    
+</head>
+
+
+
+<body>
+    <div id="wrapper">
+        <header>
+            <a href="./"><img src="images/header/top_logo.png" alt="Site Logo" id="top_logo"></a>
+
+            <div class="header-links">
+                <a href="contact-us.html">Contact Us</a>
+            </div>
+
+            <button class="btn-menu">&#9776;</button>
+        </header>     
+
+        <nav>
+            <ul>
+                <li><a href="./">Home</a></li>
+                <li class="dropdown">
+                    <a href="who-we-are.html">Who We Are</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="history.html">History</a></li>
+                        <li><a href="background.html">Background</a></li>
+                    </ul>
+                </li>
+				<li><a href="get-involved.html" id="current-page">Get Involved</a></li>
+                <li class="dropdown">
+                    <a href="resources/">Resources</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="resources/quick-links/">Quick Links</a></li>
+						<li><a href="resources/employment-opportunities/">Employment Opportunities</a></li>
+						<li><a href="resources/map-gallery/">Map Gallery</a></li>
+                        <li><a href="resources/toolbox/">Toolbox</a></li>
+                        <li><a href="resources/training-materials/">Training Materials</a></li>
+                        <li><a href="resources/esri-canada/AAGP_EsriTraining_Promo.pdf">Esri Canada Training Discount</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <main>
+		
+		  <h1>Application</h1>
+		  
+		  <form
+			  id="contact-form"
+			  action="https://script.google.com/macros/s/AKfycbwygHVfOYx-dvZQLUlJ1cE5tkojEo7M5Kfto4r-cZxcheFX3U1nIOZDWtyP1tx3zmEArA/exec"
+			  method="POST"
+			  target="contact-response"
+			  style="max-width: 900px;">
+			  
+			  <h2>SECTION 1: CONTACT INFORMATION</h2>
+			  <p>Please supply the following information for our membership database.</p>
+			  <br>
+
+			  <div class="input-label-group">
+				  <label for="name">Name: <sup>*</sup></label>
+				  <input
+					  type="text"
+					  name="name"
+					  id="name"
+					  maxlength="100"
+					  required>
+			  </div>
+
+			  <div class="input-label-group">
+				  <label for="jobtitle">Job Title: <sup>*</sup></label>
+				  <input
+					  type="text"
+					  name="jobtitle"
+					  id="jobtitle"
+					  maxlength="100"
+					  required>
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="employer">Employer: <sup>*</sup></label>
+				  <input
+					  type="text"
+					  name="employer"
+					  id="employer"
+					  maxlength="100"
+					  required>
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="address">Address: <sup>*</sup></label>
+				  <input
+					  type="text"
+					  name="address"
+					  id="address"
+					  maxlength="100"
+					  required>
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="phone">Phone Number: <sup>*</sup></label>
+				  <input
+					  type="text"
+					  name="phone"
+					  id="phone"
+					  maxlength="100"
+					  required>
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="email">E-mail: <sup>*</sup></label>
+				  <input
+					  type="email"
+					  name="email"
+					  id="email"
+					  maxlength="254"
+					  required>
+			  </div>
+
+			  <!-- <div class="input-label-group long-label">
+				  <label for="message">Message: <sup>*</sup></label>
+				  <textarea
+					  name="message"
+					  id="message"
+					  maxlength="5000"
+					  rows="6"
+					  required></textarea>
+			  </div> -->
+			  
+			  <br>
+			  <h2>SECTION 2: EDUCATIONAL INFORMATION</h2>
+			  
+			  <div class="input-label-group">
+				  <label for="school1">School or Institution: </label>
+				  <input type="text" name="school1" id="school1" maxlength="100">
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="school-start-date1">Start Date: </label>
+				  <input type="date" name="school-start-date1" id="school-start-date1" maxlength="100">
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="school-end-date1">End Date: </label>
+				  <input type="date" name="school-end-date1" id="school-end-date1" maxlength="100">
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="academic-qualifications1">Academic Qualifications (level achieved): </label>
+				  <input type="text" name="academic-qualifications1" id="academic-qualifications1" maxlength="100">
+			  </div>
+			  <br><hr><br>
+			  <div class="input-label-group">
+				  <label for="school2">School or Institution: </label>
+				  <input type="text" name="school2" id="school2" maxlength="100">
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="school-start-date2">Start Date: </label>
+				  <input type="date" name="school-start-date2" id="school-start-date2" maxlength="100">
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="school-end-date2">End Date: </label>
+				  <input type="date" name="school-end-date2" id="school-end-date2" maxlength="100">
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="academic-qualifications2">Academic Qualifications (level achieved): </label>
+				  <input type="text" name="academic-qualifications2" id="academic-qualifications2" maxlength="100">
+			  </div>
+			  
+			  <br>
+			  <h2>SECTION 3: EMPLOYMENT EXPERIENCE</h2>
+			  
+			  <div class="input-label-group">
+				  <label for="employer1">Employer: </label>
+				  <input type="text" name="employer1" id="employer1" maxlength="100">
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="position1">Position or Title: </label>
+				  <input type="text" name="position1" id="position1" maxlength="100">
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="employer-start-date1">Start Date: </label>
+				  <input type="date" name="employer-start-date1" id="employer-start-date1" maxlength="100">
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="employer-end-date1">End Date: </label>
+				  <input type="date" name="employer-end-date1" id="employer-end-date1" maxlength="100">
+			  </div>
+			  <br><hr><br>
+			  <div class="input-label-group">
+				  <label for="employer2">Employer: </label>
+				  <input type="text" name="employer2" id="employer2" maxlength="100">
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="position2">Position or Title: </label>
+				  <input type="text" name="position2" id="position2" maxlength="100">
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="employer-start-date2">Start Date: </label>
+				  <input type="date" name="employer-start-date2" id="employer-start-date2" maxlength="100">
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="employer-end-date2">End Date: </label>
+				  <input type="date" name="employer-end-date2" id="employer-end-date2" maxlength="100">
+			  </div>
+			  <br><hr><br>
+			  <div class="input-label-group">
+				  <label for="employer3">Employer: </label>
+				  <input type="text" name="employer3" id="employer3" maxlength="100">
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="position3">Position or Title: </label>
+				  <input type="text" name="position3" id="position3" maxlength="100">
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="employer-start-date3">Start Date: </label>
+				  <input type="date" name="employer-start-date3" id="employer-start-date3" maxlength="100">
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="employer-end-date3">End Date: </label>
+				  <input type="date" name="employer-end-date3" id="employer-end-date3" maxlength="100">
+			  </div>
+			  
+			  <br>
+			  <h2>SECTION 4: REFERENCES</h2>
+			  <p>Please provide the name and addresses of two (2) people who are in a position to verify your experience</p>
+			  
+			  <div class="input-label-group">
+				  <label for="reference1">Name: </label>
+				  <input type="text" name="reference1" id="reference1" maxlength="100">
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="referenceemployer1">Employer: </label>
+				  <input type="text" name="referenceemployer1" id="referenceemployer1" maxlength="100">
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="referenceposition1">Position or Title: </label>
+				  <input type="text" name="referenceposition1" id="referenceposition1" maxlength="100">
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="referencephone1">Phone: </label>
+				  <input type="text" name="referencephone1" id="referencephone1" maxlength="100">
+			  </div>
+			  <br><hr><br>
+			  <div class="input-label-group">
+				  <label for="reference2">Name: </label>
+				  <input type="text" name="reference2" id="reference2" maxlength="100">
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="referenceemployer2">Employer: </label>
+				  <input type="text" name="referenceemployer2" id="referenceemployer2" maxlength="100">
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="referenceposition2">Position or Title: </label>
+				  <input type="text" name="referenceposition2" id="referenceposition2" maxlength="100">
+			  </div>
+			  
+			  <div class="input-label-group">
+				  <label for="referencephone2">Phone: </label>
+				  <input type="text" name="referencephone2" id="referencephone2" maxlength="100">
+			  </div>
+
+			  <!-- Basic spam protection -->
+			  <div class="contact-honeypot" aria-hidden="true">
+				  <label for="website">Leave this field empty:</label>
+				  <input
+					  type="text"
+					  name="website"
+					  id="website"
+					  tabindex="-1"
+					  autocomplete="off">
+			  </div>
+
+			  <br>
+			  <p>Following submission of your application, the AAGP will review your application and inform you as to whether or not you have been approved.  Should you have any questions, please <a href="contact-us.html">contact us</a></p>
+			  <p style="font-weight:bold">Please click the submit button below to complete your application</p>
+			  <br>
+
+			  <input type="submit" id="submit-btn" value="Submit">
+
+			  <p id="form-status" role="status" aria-live="polite"></p>
+
+		  </form>
+
+		  <iframe
+			  name="contact-response"
+			  id="contact-response"
+			  title="Contact form response"
+			  hidden>
+		  </iframe>
+
+        </main>
+
+
+        <footer>
+		
+            <div class="footer-top">
+            </div>
+
+            <!-- Bottom row links -->
+            <div class="footer-bottom-links">
+                <a href="./">Home</a>
+                <span>|</span>
+                <a href="contact-us.html">Contact Us</a>
+                <span>|</span>
+                <a href="privacy.html">Privacy</a>
+				<span>|</span>
+				<a href="site-map.html">Site Map</a>
+            </div>
+
+        </footer>
+
+
+    </div>
+    
+</body>
+</html>
