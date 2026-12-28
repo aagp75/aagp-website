@@ -663,7 +663,6 @@ Wrapper Class
 
     /* Improve contrast on hover */
     .dropdown-menu li a:hover {
-        background-color: #155a86;
         color: #fcdd79;
     }
 }
