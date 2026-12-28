@@ -232,6 +232,7 @@ nav ul{
 	/* overflow: hidden; */
     overflow: visible;
 	background-color: #207ab7;
+	background-image: linear-gradient(to bottom, #207ab7, #2a59d9);
 	color: white;
     font-weight: bold;
     margin: 0px 25px 0px 0px;
