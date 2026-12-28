@@ -270,6 +270,7 @@ nav a:hover{
 /* Mobile default: dropdowns collapsed */
 .dropdown-menu {
     display: none;
+	background-image: linear-gradient(to bottom, #2a59d9, #2a59d9);
 }
 
 
@@ -397,8 +398,7 @@ Home Page - Announcements / Spotlight / Employment Opportunities
 
 /*
 ---------------------------------
-Executive and Council Gridbox
-Resources - Gridbox
+Gridbox
 ---------------------------------
 */
 .two-column-grid{
