@@ -62,10 +62,14 @@
                 </div>
 
                 <aside class="submenu">
-                    <ul>
-                        <li><a href="history.html">History</a></li>
-                        <li><a href="background.html">Background</a></li>
-                    </ul>
+					<div id="who-we-are"></div>
+					<script> 
+						fetch('html/submenu-who-we-are.html') 
+						.then(response => response.text()) 
+						.then(data => { 
+						document.getElementById('who-we-are').outerHTML = data; 
+					}); 
+					</script> 
                 </aside>
             </section>
         </main>
