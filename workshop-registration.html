@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Workshop Registration</title>  
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    <meta charset="UTF-8">
+
+    <link rel="stylesheet" href="css/styles.css">
+	<link rel="stylesheet" href="css/contact-form.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <script src="scripts/contact-form.js" defer="defer"></script>	
+	
+	<script src="scripts/components.js" defer></script>	
+    
+</head>
+
+
+
+<body>
+    <div id="wrapper">
+        <div id="header"></div>
+
+
+        <main>
+            <section>
+                <h1>2025 AAGP Workshop Registration</h1>
+
+                <br>
+				
+				<p style="overflow: auto;">
+				  <img src="images/header/top_logo.png" width="100" alt="AAGP Logo" style="float: left; margin-right: 15px;" />
+				  <span style="font-weight: bold;">AAGP Workshop 2025</span><br>
+				  <span>NSCC Ivany Campus (Waterfront)<br>81 Mawiomi Pl, Dartmouth, NS</span><br>
+				  <span style="font-weight: bold; text-decoration: underline;">June 12-13, 2025</span>
+				</p>
+
+				<br>
+				
+				<h2>AAGP Workshop 2025</h2>
+				<br>
+                <p>
+                    The AAGP Education Committee is thrilled to announce our upcoming in-person 2025 Conference "AI in GIS". With the growing prominence of Artificial Intelligence, this theme is pertinent as we look back on 50 years as an association, and move forward as an industry. GeoAI like any form of AI is a powerful combination that has the potential to change how we operate and there are many technical and ethical challenges that need to be addressed as this new chapter in GIS and Planning emerges.  What will be be doing in 5 to 10 years, who will be doing it, and will it be for the good or bad?
+                </p>
+
+                <br>
+
+                <p><b>Date</b>: Thursday/Friday June 12<sup>th</sup> and 13<sup>th</sup></p>
+                <p><b>Location</b>: NSCC Ivany Campus (Waterfront), 81 Mawiomi Pl, Dartmouth</p>
+                <p><b>Fee</b>: $200 for members* ; $325 for non-members (or $75 membership fee for those eligible* + $200 conference fee = $275)</p>
+                <p>*New members, please see our "<a href="get-involved.html#join-the-aagp">Join the AAGP</a>" page for membership application details.</p>
+				
+				<br>
+				
+				<p>Don't miss this opportunity to engage with industry leaders, academics, and fellow professionals passionate about shaping the future of our communities.</p>
+				
+				<br>
+				
+				<p><span style="font-weight:bold">Member Registration</span>: Space is limited, so register below now!</p>
+				<p><span style="font-weight:bold">Non-Member Registration: ***Opens May 26***</span> , so members, make sure to book your seat in advance!</p>
+				<p>We can't wait to welcome you for the 50th anniversary celebration and workshop!</p>
+				<p>Hope to see you there.</p>
+            </section>
+			
+			<section>
+				<form
+				  id="contact-form"
+				  action="https://script.google.com/macros/s/AKfycbyT5PSAO9hbqbzFfbJnpHNpIJkSw9kZMeF_IJ0NdkelDJgH1SLUIiUe8QQu7tIcCf1s/exec"
+				  method="POST"
+				  target="contact-response"
+				  style="max-width: 640px;">
+
+				  <div class="input-label-group">
+					  <label for="name">Name: <sup>*</sup></label>
+					  <input
+						  type="text"
+						  name="name"
+						  id="name"
+						  maxlength="100"
+						  required>
+				  </div>
+				  
+				  <div class="input-label-group">
+					  <label for="employer">Employer: <sup>*</sup></label>
+					  <input
+						  type="text"
+						  name="employer"
+						  id="employer"
+						  maxlength="100"
+						  required>
+				  </div>
+				  
+				  <div class="input-label-group">
+					  <label for="address">Address: <sup>*</sup></label>
+					  <input
+						  type="text"
+						  name="address"
+						  id="address"
+						  maxlength="100"
+						  required>
+				  </div>
+				  
+				  <div class="input-label-group">
+					  <label for="phone">Phone: <sup>*</sup></label>
+					  <input
+						  type="text"
+						  name="phone"
+						  id="phone"
+						  maxlength="15"
+						  required>
+				  </div>
+
+				  <div class="input-label-group">
+					  <label for="email">E-mail Address: <sup>*</sup></label>
+					  <input
+						  type="email"
+						  name="email"
+						  id="email"
+						  maxlength="254"
+						  required>
+				  </div>
+				  
+				  <div class="input-label-group">
+					  <label for="Registration Fee">Registration Fee: <sup>*</sup></label>
+					  <input type="radio" id="member" name="registrationFee" value="member"	required>
+					  <label for="member" style="display: inline; font-weight:normal">$200 Member (Tax Included)&nbsp;&nbsp;&nbsp;&nbsp;</label>
+					  <input type="radio" id="non-member" name="registrationFee" value="non-member">
+					  <label for="non-member" style="display: inline; font-weight:normal">$325 Non-Member (Tax Included)&nbsp;&nbsp;&nbsp;&nbsp;</label>
+					  <input type="radio" id="two-fees" name="registrationFee" value="membership-plus-conference">
+					  <label for="two-fees" style="display: inline; font-weight:normal">$75 <a href="get-involved-application.html">Membership Application</a> (required) Fee + $200 Conference Fee &nbsp;&nbsp;&nbsp;&nbsp;</label>
+				  </div>
+
+				  <!-- Basic spam protection -->
+				  <div class="contact-honeypot" aria-hidden="true">
+					  <label for="website">Leave this field empty:</label>
+					  <input
+						  type="text"
+						  name="website"
+						  id="website"
+						  tabindex="-1"
+						  autocomplete="off">
+				  </div>
+
+				  <br>
+
+				  <input type="submit" id="submit-btn" value="Submit">
+
+				  <p id="form-status" role="status" aria-live="polite"></p>
+
+			  </form>
+
+			  <iframe
+				  name="contact-response"
+				  id="contact-response"
+				  title="Contact form response"
+				  hidden>
+			  </iframe>
+			  
+			  <p>
+			    Please make cheque payable to:<br>
+				<span style="font-weight:bold">Atlantic Association of Geomatics and Planning</span><br>
+				Please send to:<br>
+				<span style="font-weight:bold">Paul Edgar</span><br>
+				655 Main Street<br>Moncton, NB E1C 1E8
+			  </p>
+			  <h2>OR</h2>
+			  <p style="font-weight:bold">E-transfer to: <a href="mailto:aagpmedia@gmail.com">aagpmedia@gmail.com</a></p>
+			  
+			</section>
+			
+			<br>
+			
+        </main>
+
+        <footer>
+
+            <div class="footer-top">
+                
+                <!-- LEFT: Auto-switching logos -->
+                <div class="footer-logo-rotator">
+					
+                    <a href="https://www.nscc.ca/geomatics/index.asp" class="logo-link cogs-logo" target="_blank">
+                        <img src="https://www.nscc.ca/geomatics/img/cogs-footerlogo1.png" alt="COGS Logo" class="rotating-logo logo1" style="background-color: #004477">
+                    </a>
+
+                    <a href="https://www.novascotia.ca/government/municipal-affairs" class="rotating-link link3" target="_blank">
+                        <img src="https://www.novascotia.ca/themes/ignition/img/nsvip-en.svg" alt="Municipal Affairs Logo" class="rotating-logo logo2">
+                    </a>
+					
+                    <a href="" class="rotating-link link3" target="_blank">
+                        <img src="" alt="" class="rotating-logo logo3">
+                    </a>
+
+                </div>
+
+                <!-- RIGHT: Social icons -->
+                <div class="footer-social">
+				
+					<a href="https://www.linkedin.com/company/aageoplan" target="_blank" class="fa fa-linkedin"></a>
+					<a href="https://www.facebook.com/groups/44217410119" target="_blank" class="fa fa-facebook"></a>
+					<a href="https://www.youtube.com/@aagpmediarelations8358" target="_blank" class="fa fa-youtube"></a>
+					
+                </div>
+
+            </div>
+
+            <div id="footer"></div>
+
+        </footer>
+
+
+    </div>
+    
+</body>
+</html>
