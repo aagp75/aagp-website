@@ -19,6 +19,22 @@ JavaScript and shared HTML components.
 */
 
 document.addEventListener("DOMContentLoaded", async function () {
+	
+    /*
+    ----------------------------------------------
+    Determine Website Base Path
+    ----------------------------------------------
+    */
+
+    const scriptElement = document.querySelector(
+        'script[src*="components.js"]'
+    );
+
+    const scriptURL = new URL(scriptElement.src);
+
+    const siteBase = new URL("../", scriptURL);
+
+    console.log("AAGP Site Base:", siteBase.href);
 
     /*
     ----------------------------------------------
@@ -142,10 +158,10 @@ document.addEventListener("DOMContentLoaded", async function () {
     ----------------------------------------------
     */
 
-    const headerLoaded = await loadComponent(
-        "header",
-        "/html/header-nav.html"
-    );
+	const headerLoaded = await loadComponent(
+		"header",
+		new URL("html/header-nav.html", siteBase).href
+	);
 
     if (headerLoaded) {
 
@@ -162,9 +178,9 @@ document.addEventListener("DOMContentLoaded", async function () {
     ----------------------------------------------
     */
 
-    await loadComponent(
-        "footer",
-        "/html/footer.html"
-    );
+	await loadComponent(
+		"footer",
+		new URL("html/footer.html", siteBase).href
+	);
 
 });
