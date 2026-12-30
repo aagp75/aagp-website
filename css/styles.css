@@ -502,6 +502,10 @@ Content with Sidebar menu
     color: #fcdd79;
 }
 
+.content-with-sidebar .submenu a[aria-current="page"] {
+    color: #fcdd79;
+}
+
 .submenu{width: 100%;}
 
 
