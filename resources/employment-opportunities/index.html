@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="../../css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 	
-	<script src="/scripts/components.js" defer></script>	
+	<script src="../../scripts/components.js" defer></script>	
     
 </head>
 
@@ -124,14 +124,7 @@
                 </div>
 
                 <aside class="submenu">
-					<div id="resources-menu"></div>		
-					<script>
-					  fetch('/html/submenu-resources.html')
-						.then(response => response.text())
-						.then(data => {
-						  document.getElementById('resources-menu').outerHTML = data;
-						});
-					</script>
+					<div id="resources-menu"></div>	
                 </aside>
             </section>
 
