@@ -1,51 +1,27 @@
 "use strict";
 
-/*
---------------------------------------------------
-AAGP Shared Website Components
---------------------------------------------------
+// AAGP Shared Website Components
 
-Loads:
-    html/header-nav.html
-    html/footer.html
-
-Initializes:
-    Mobile navigation
-    Current-page highlighting
-
-Supports:
-    Local Live Server
-    GitHub Pages project sites
-    Nested HTML pages
---------------------------------------------------
-*/
-
-// Determine the website base from the location
-// of this JavaScript file.
-
-const componentScriptURL = new URL(
-    document.currentScript.src
-);
-
-const siteBase = new URL("../", componentScriptURL);
+// Determine the website base URL from this script's location.
+const scriptURL = new URL(document.currentScript.src);
+const siteBase = new URL("../", scriptURL);
 
 document.addEventListener("DOMContentLoaded", async function () {
 
     console.log("AAGP Site Base:", siteBase.href);
 
 
-    /*
-    ----------------------------------------------
-    Correct Shared Component URLs
-    ----------------------------------------------
-    */
+    // --------------------------------------------------
+    // Correct URLs in shared HTML components
+    // --------------------------------------------------
 
-    function correctComponentU*Ls(container) {
+    function correctComponentURLs(container) {
 
-        const ele*ents = container.querySelectorAll(*            "a[href], img[src]"
-  *     );
+        const elements = container.querySelectorAll(
+            "a[href], img[src]"
+        );
 
-        elements.forEach(*unction (element) {
+        elements.forEach(function (element) {
 
             const attribute = element.tagName === "A"
                 ? "href"
@@ -57,21 +33,18 @@ document.addEventListener("DOMContentLoaded", async function () {
                 return;
             }
 
-            // Leave external URLs, anchors and special
-            // protocols unchanged.
+            // Only modify site-root-relative paths.
+            // Leave external links and other paths unchanged.
 
-            if (
-                originalPath.startsWith("#") ||
-                originalPath.startsWith("//") ||
-                /^[a-z][a-z0-9+.-]*:/i.test(originalPath)
-            ) {
+            if (!originalPath.startsWith("/")) {
                 return;
             }
 
-            // Treat internal component paths as relative
-            // to the website's base directory.
+            if (originalPath.startsWith("//")) {
+                return;
+            }
 
-            const relativePath = originalPath.replace(/^\/+/, "");
+            const relativePath = originalPath.substring(1);
 
             const correctedURL = new URL(
                 relativePath,
@@ -88,46 +61,42 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
 
-    /*
-    ----------------------------------------------
-    Load Shared HTML Component
-    ----------------------------------------------
-    */
+    // --------------------------------------------------
+    // Load a shared HTML component
+    // --------------------------------------------------
 
-    async function loadComponen*(elementId, filePath) {
+    async function loadComponent(elementId, filePath) {
 
-        c*nst placeholder = document.getElem*ntById(elementId);
+        const placeholder = document.getElementById(elementId);
 
-        if (!p*aceholder) {
-            return fa*se;
+        if (!placeholder) {
+            return false;
         }
 
         try {
 
-    *       const componentURL = new UR*(
+            const componentURL = new URL(
                 filePath,
-      *         siteBase
+                siteBase
             );
 
-*           const response = await *etch(componentURL.href);
+            const response = await fetch(componentURL.href);
 
-        *   if (!response.ok) {
-           *    throw new Error(
-             *      `Failed to load ${componentU*L.href}: ${response.status}`
-     *          );
+            if (!response.ok) {
+                throw new Error(
+                    "HTTP error: " + response.status
+                );
             }
 
-      *     const html = await response.t*xt();
+            const html = await response.text();
 
-            // Parse the HT*L before inserting it.
-           *const template = document.createEl*ment("template");
+            const template = document.createElement("template");
 
-            tem*late.innerHTML = html;
+            template.innerHTML = html;
 
-          * // Correct URLs inside the compon*nt.
-            correctComponentUR*s(template.content);
+            // Correct URLs before inserting the HTML.
+            correctComponentURLs(template.content);
 
-            // Insert the corrected HTML.
             placeholder.replaceWith(
                 template.content.cloneNode(true)
             );
@@ -142,7 +111,8 @@ document.addEventListener("DOMContentLoaded", async function () {
         } catch (error) {
 
             console.error(
-                `Error loading component ${filePath}:`,
+                "Unable to load component:",
+                filePath,
                 error
             );
 
@@ -153,18 +123,16 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
 
-    /*
-    ----------------------------------------------
-    Initialize Mobile Navigation
-    ----------------------------------------------
-    */
+    // --------------------------------------------------
+    // Initialize mobile navigation
+    // --------------------------------------------------
 
-    function initializeMenu() {*
-        const nav = document.quer*Selector("nav");
-        const btn*= document.querySelector(".btn-menu");
+    function initializeMenu() {
+
+        const nav = document.querySelector("nav");
+        const btn = document.querySelector(".btn-menu");
 
         if (!nav || !btn) {
-            console.warn("Navigation elements not found.");
             return;
         }
 
@@ -186,75 +154,66 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
 
-    /*
-    ----------------------------------------------
-    Highlight Current Navigation Page
-    ----------------------------------------------
-    */
+    // --------------------------------------------------
+    // Normalize page paths for comparison
+    // --------------------------------------------------
 
-    function highlightCurrent*age() {
+    function normalizePath(path) {
 
-        const currentURL * new URL(window.location.href);
+        let result = path;
 
- *      const navigationLinks = docu*ent.querySelectorAll(
-            *nav a[href]"
+        if (result.endsWith("/index.html")) {
+            result = result.substring(
+                0,
+                result.length - "index.html".length
+            );
+        }
+
+        if (
+            !result.endsWith("/") &&
+            !result.split("/").pop().includes(".")
+        ) {
+            result += "/";
+        }
+
+        return result;
+
+    }
+
+
+    // --------------------------------------------------
+    // Highlight current navigation page
+    // --------------------------------------------------
+
+    function highlightCurrentPage() {
+
+        const currentPath = normalizePath(
+            window.location.pathname
         );
 
-        /* Normalize directory URLs and inde*.html URLs.
-        function norma*izePath(path) {
+        const resourcesPath = normalizePath(
+            new URL("resources/", siteBase).pathname
+        );
 
-            let n*rmalized = path.replace(
-         *      /\/index\.html$/i,
-         *      "/"
+        const navigationLinks = document.querySelectorAll(
+            "nav a[href]"
+        );
+
+        navigationLinks.forEach(function (link) {
+
+            const linkPath = normalizePath(
+                new URL(link.href).pathname
             );
 
-        *   if (!normalized.endsWith("/") &*
-                !/\.[^/]+$/.test(*ormalized)) {
+            link.removeAttribute("id");
+            link.removeAttribute("aria-current");
 
-                nor*alized += "/";
-
-            }
-
-   *        return normalized;
-       *}
-
-        const currentPath = nor*alizePath(
-            currentURL.*athname
-        );
-
-        const *esourcesPath = normalizePath(
-    *       new URL("resources/", siteB*se).pathname
-        );
-
-        n*vigationLinks.forEach(function (li*k) {
-
-            const linkURL = *ew URL(link.href);
-
-            co*st linkPath = normalizePath(
-     *          linkURL.pathname
-       *    );
-
-            // Remove any *reviously assigned state.
-        *   link.removeAttribute("id");
-   *        link.removeAttribute("aria*current");
-
-            // Exact p*ge match.
-            if (
-       *        linkURL.origin === current*RL.origin &&
-                linkPath === currentPath
-            ) {
+            if (linkPath === currentPath) {
 
                 link.id = "current-page";
+                link.setAttribute("aria-current", "page");
 
-                link.setAttribute(
-                    "aria-current",
-                    "page"
-                );
-
-            }
-
-            // Highlight Resources on nested pages.
-            else if (
+            } else if (
                 currentPath.startsWith(resourcesPath) &&
                 linkPath === resourcesPath
             ) {
@@ -268,11 +227,42 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
 
-    /*
-    ----------------------------------------------
-    Load Header and Navigation
-    ----------------------------------------------
-    */
+    // --------------------------------------------------
+    // Highlight current Resources submenu item
+    // --------------------------------------------------
+
+    function highlightResourcesSubmenu() {
+
+        const currentPath = normalizePath(
+            window.location.pathname
+        );
+
+        const submenuLinks = document.querySelectorAll(
+            ".submenu a[href]"
+        );
+
+        submenuLinks.forEach(function (link) {
+
+            const linkPath = normalizePath(
+                new URL(link.href).pathname
+            );
+
+            link.removeAttribute("aria-current");
+
+            if (linkPath === currentPath) {
+
+                link.setAttribute("aria-current", "page");
+
+            }
+
+        });
+
+    }
+
+
+    // --------------------------------------------------
+    // Load header and navigation
+    // --------------------------------------------------
 
     const headerLoaded = await loadComponent(
         "header",
@@ -282,21 +272,34 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (headerLoaded) {
 
         initializeMenu();
-
         highlightCurrentPage();
 
     }
 
 
-    /*
-    ----------------------------------------------
-    Load Footer
-    ----------------------------------------------
-    */
+    // --------------------------------------------------
+    // Load Resources submenu when present
+    // --------------------------------------------------
+
+    const submenuLoaded = await loadComponent(
+        "resources-menu",
+        "html/submenu-resources.html"
+    );
+
+    if (submenuLoaded) {
+
+        highlightResourcesSubmenu();
+
+    }
+
+
+    // --------------------------------------------------
+    // Load footer
+    // --------------------------------------------------
 
     await loadComponent(
-      * "footer",
-        "html/footer.ht*l"
+        "footer",
+        "html/footer.html"
     );
 
 });
