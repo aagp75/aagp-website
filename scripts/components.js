@@ -230,6 +230,18 @@ document.addEventListener("DOMContentLoaded", async function () {
 			);
 
 		});
+		
+		// Workshop pages
+		const workshopPages = [
+			"workshops.html",
+			"workshop-registration.html"
+		].map(function (page) {
+
+			return normalizePath(
+				new URL(page, siteBase).pathname
+			);
+
+		});
 
 		const whoWeArePath = normalizePath(
 			new URL("who-we-are.html", siteBase).pathname
@@ -237,6 +249,10 @@ document.addEventListener("DOMContentLoaded", async function () {
 		
 		const getInvolvedPath = normalizePath(
 			new URL("get-involved.html", siteBase).pathname
+		);
+		
+		const workshopPath = normalizePath(
+			new URL("workshops.html", siteBase).pathname
 		);
 
 		const navigationLinks = document.querySelectorAll(
@@ -288,6 +304,16 @@ document.addEventListener("DOMContentLoaded", async function () {
 			else if (
 				getInvolvedPages.includes(currentPath) &&
 				linkPath === getInvolvedPath
+			) {
+
+				link.id = "current-page";
+
+			}
+			
+			// Highlight Workshops on its application page.
+			else if (
+				workshopPages.includes(currentPath) &&
+				linkPath === workshopPath
 			) {
 
 				link.id = "current-page";
