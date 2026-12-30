@@ -88,18 +88,29 @@ document.addEventListener("DOMContentLoaded", async function () {
                 );
             }
 
-            const html = await response.text();
+			const html = await response.text();
 
-            const template = document.createElement("template");
+			const template = document.createElement("template");
 
-            template.innerHTML = html;
+			template.innerHTML = html;
 
-            // Correct URLs before inserting the HTML.
-            correctComponentURLs(template.content);
+			// Correct URLs before inserting the HTML.
+			correctComponentURLs(template.content);
 
-            placeholder.replaceWith(
-                template.content.cloneNode(true)
-            );
+			// Explicitly correct the AAGP logo URL.
+			const logo = template.content.querySelector("#top_logo");
+
+			if (logo) {
+				logo.setAttribute(
+					"src",
+					new URL("images/header/top_logo.png", siteBase).href
+				);
+			}
+
+			// Insert the corrected component.
+			placeholder.replaceWith(
+				template.content.cloneNode(true)
+			);
 
             console.log(
                 "Loaded component:",
