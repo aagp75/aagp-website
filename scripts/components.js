@@ -13,42 +13,39 @@ Initializes:
     Mobile navigation
     Current-page highlighting
 
-Designed for a static website using client-side
-JavaScript and shared HTML components.
+Supports:
+    Local Live Server
+    GitHub Pages project sites
+    Nested HTML pages
 --------------------------------------------------
 */
 
+// Determine the website base from the location
+// of this JavaScript file.
+
+const componentScriptURL = new URL(
+    document.currentScript.src
+);
+
+const siteBase = new URL("../", componentScriptURL);
+
 document.addEventListener("DOMContentLoaded", async function () {
-	
-    /*
-    ----------------------------------------------
-    Determine Website Base Path
-    ----------------------------------------------
-    */
-
-    const scriptElement = document.querySelector(
-        'script[src*="components.js"]'
-    );
-
-    const scriptURL = new URL(scriptElement.src);
-
-    const siteBase = new URL("../", scriptURL);
 
     console.log("AAGP Site Base:", siteBase.href);
-	
+
+
     /*
     ----------------------------------------------
     Correct Shared Component URLs
     ----------------------------------------------
     */
 
-    function correctComponentURLs(container) {
+    function correctComponentU*Ls(container) {
 
-        const elements = container.querySelectorAll(
-            'a[href^="/"], img[src^="/"]'
-        );
+        const ele*ents = container.querySelectorAll(*            "a[href], img[src]"
+  *     );
 
-        elements.forEach(function (element) {
+        elements.forEach(*unction (element) {
 
             const attribute = element.tagName === "A"
                 ? "href"
@@ -60,8 +57,24 @@ document.addEventListener("DOMContentLoaded", async function () {
                 return;
             }
 
+            // Leave external URLs, anchors and special
+            // protocols unchanged.
+
+            if (
+                originalPath.startsWith("#") ||
+                originalPath.startsWith("//") ||
+                /^[a-z][a-z0-9+.-]*:/i.test(originalPath)
+            ) {
+                return;
+            }
+
+            // Treat internal component paths as relative
+            // to the website's base directory.
+
+            const relativePath = originalPath.replace(/^\/+/, "");
+
             const correctedURL = new URL(
-                originalPath.substring(1),
+                relativePath,
                 siteBase
             );
 
@@ -71,7 +84,9 @@ document.addEventListener("DOMContentLoaded", async function () {
             );
 
         });
+
     }
+
 
     /*
     ----------------------------------------------
@@ -79,27 +94,48 @@ document.addEventListener("DOMContentLoaded", async function () {
     ----------------------------------------------
     */
 
-    async function loadComponent(elementId, filePath) {
+    async function loadComponen*(elementId, filePath) {
 
-        const placeholder = document.getElementById(elementId);
+        c*nst placeholder = document.getElem*ntById(elementId);
 
-        if (!placeholder) {
-            return false;
+        if (!p*aceholder) {
+            return fa*se;
         }
 
         try {
 
-            const response = await fetch(filePath);
+    *       const componentURL = new UR*(
+                filePath,
+      *         siteBase
+            );
 
-            if (!response.ok) {
-                throw new Error(
-                    `Failed to load ${filePath}: ${response.status}`
-                );
+*           const response = await *etch(componentURL.href);
+
+        *   if (!response.ok) {
+           *    throw new Error(
+             *      `Failed to load ${componentU*L.href}: ${response.status}`
+     *          );
             }
 
-            const html = await response.text();
+      *     const html = await response.t*xt();
 
-            placeholder.outerHTML = html;
+            // Parse the HT*L before inserting it.
+           *const template = document.createEl*ment("template");
+
+            tem*late.innerHTML = html;
+
+          * // Correct URLs inside the compon*nt.
+            correctComponentUR*s(template.content);
+
+            // Insert the corrected HTML.
+            placeholder.replaceWith(
+                template.content.cloneNode(true)
+            );
+
+            console.log(
+                "Loaded component:",
+                componentURL.href
+            );
 
             return true;
 
@@ -111,7 +147,9 @@ document.addEventListener("DOMContentLoaded", async function () {
             );
 
             return false;
+
         }
+
     }
 
 
@@ -121,10 +159,9 @@ document.addEventListener("DOMContentLoaded", async function () {
     ----------------------------------------------
     */
 
-    function initializeMenu() {
-
-        const nav = document.querySelector("nav");
-        const btn = document.querySelector(".btn-menu");
+    function initializeMenu() {*
+        const nav = document.quer*Selector("nav");
+        const btn*= document.querySelector(".btn-menu");
 
         if (!nav || !btn) {
             console.warn("Navigation elements not found.");
@@ -145,6 +182,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             );
 
         });
+
     }
 
 
@@ -154,31 +192,71 @@ document.addEventListener("DOMContentLoaded", async function () {
     ----------------------------------------------
     */
 
-    function highlightCurrentPage() {
+    function highlightCurrent*age() {
 
-        const currentPath = window.location.pathname;
+        const currentURL * new URL(window.location.href);
 
-        const navigationLinks =
-            document.querySelectorAll("nav a");
+ *      const navigationLinks = docu*ent.querySelectorAll(
+            *nav a[href]"
+        );
 
-        navigationLinks.forEach(function (link) {
+        /* Normalize directory URLs and inde*.html URLs.
+        function norma*izePath(path) {
 
-            const linkPath = new URL(
-                link.href,
-                window.location.origin
-            ).pathname;
+            let n*rmalized = path.replace(
+         *      /\/index\.html$/i,
+         *      "/"
+            );
 
-            // Highlight exact page matches.
-            if (linkPath === currentPath) {
+        *   if (!normalized.endsWith("/") &*
+                !/\.[^/]+$/.test(*ormalized)) {
 
-                link.id = "current-page";
+                nor*alized += "/";
 
             }
 
-            // Highlight Resources for nested pages.
+   *        return normalized;
+       *}
+
+        const currentPath = nor*alizePath(
+            currentURL.*athname
+        );
+
+        const *esourcesPath = normalizePath(
+    *       new URL("resources/", siteB*se).pathname
+        );
+
+        n*vigationLinks.forEach(function (li*k) {
+
+            const linkURL = *ew URL(link.href);
+
+            co*st linkPath = normalizePath(
+     *          linkURL.pathname
+       *    );
+
+            // Remove any *reviously assigned state.
+        *   link.removeAttribute("id");
+   *        link.removeAttribute("aria*current");
+
+            // Exact p*ge match.
+            if (
+       *        linkURL.origin === current*RL.origin &&
+                linkPath === currentPath
+            ) {
+
+                link.id = "current-page";
+
+                link.setAttribute(
+                    "aria-current",
+                    "page"
+                );
+
+            }
+
+            // Highlight Resources on nested pages.
             else if (
-                currentPath.startsWith("/resources/") &&
-                linkPath === "/resources/"
+                currentPath.startsWith(resourcesPath) &&
+                linkPath === resourcesPath
             ) {
 
                 link.id = "current-page";
@@ -186,6 +264,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             }
 
         });
+
     }
 
 
@@ -195,10 +274,10 @@ document.addEventListener("DOMContentLoaded", async function () {
     ----------------------------------------------
     */
 
-	const headerLoaded = await loadComponent(
-		"header",
-		new URL("html/header-nav.html", siteBase).href
-	);
+    const headerLoaded = await loadComponent(
+        "header",
+        "html/header-nav.html"
+    );
 
     if (headerLoaded) {
 
@@ -215,9 +294,9 @@ document.addEventListener("DOMContentLoaded", async function () {
     ----------------------------------------------
     */
 
-	await loadComponent(
-		"footer",
-		new URL("html/footer.html", siteBase).href
-	);
+    await loadComponent(
+      * "footer",
+        "html/footer.ht*l"
+    );
 
 });
