@@ -192,50 +192,111 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
 
-    // --------------------------------------------------
-    // Highlight current navigation page
-    // --------------------------------------------------
+	// --------------------------------------------------
+	// Highlight current navigation page
+	// --------------------------------------------------
 
-    function highlightCurrentPage() {
+	function highlightCurrentPage() {
 
-        const currentPath = normalizePath(
-            window.location.pathname
-        );
+		const currentPath = normalizePath(
+			window.location.pathname
+		);
 
-        const resourcesPath = normalizePath(
-            new URL("resources/", siteBase).pathname
-        );
+		const resourcesPath = normalizePath(
+			new URL("resources/", siteBase).pathname
+		);
 
-        const navigationLinks = document.querySelectorAll(
-            "nav a[href]"
-        );
+		// Who We Are section pages.
+		const whoWeArePages = [
+			"who-we-are.html",
+			"history.html",
+			"background.html"
+		].map(function (page) {
 
-        navigationLinks.forEach(function (link) {
+			return normalizePath(
+				new URL(page, siteBase).pathname
+			);
 
-            const linkPath = normalizePath(
-                new URL(link.href).pathname
-            );
+		});
+		
+		// Get Involved section pages
+		const getInvolvedPages = [
+			"get-involved.html",
+			"get-involved-application.html"
+		].map(function (page) {
 
-            link.removeAttribute("id");
-            link.removeAttribute("aria-current");
+			return normalizePath(
+				new URL(page, siteBase).pathname
+			);
 
-            if (linkPath === currentPath) {
+		});
 
-                link.id = "current-page";
-                link.setAttribute("aria-current", "page");
+		const whoWeArePath = normalizePath(
+			new URL("who-we-are.html", siteBase).pathname
+		);
+		
+		const getInvolvedPath = normalizePath(
+			new URL("get-involved.html", siteBase).pathname
+		);
 
-            } else if (
-                currentPath.startsWith(resourcesPath) &&
-                linkPath === resourcesPath
-            ) {
+		const navigationLinks = document.querySelectorAll(
+			"nav a[href]"
+		);
 
-                link.id = "current-page";
+		navigationLinks.forEach(function (link) {
 
-            }
+			const linkPath = normalizePath(
+				new URL(link.href).pathname
+			);
 
-        });
+			link.removeAttribute("id");
+			link.removeAttribute("aria-current");
 
-    }
+			// Highlight the current page.
+			if (linkPath === currentPath) {
+
+				link.id = "current-page";
+
+				link.setAttribute(
+					"aria-current",
+					"page"
+				);
+
+			}
+
+			// Highlight Resources on nested pages.
+			else if (
+				currentPath.startsWith(resourcesPath) &&
+				linkPath === resourcesPath
+			) {
+
+				link.id = "current-page";
+
+			}
+
+			// Highlight Who We Are on History and Background.
+			else if (
+				whoWeArePages.includes(currentPath) &&
+				linkPath === whoWeArePath
+			) {
+
+				link.id = "current-page";
+
+			}
+			
+			// Highlight Get Involved on its application page.
+			else if (
+				getInvolvedPages.includes(currentPath) &&
+				linkPath === getInvolvedPath
+			) {
+
+				link.id = "current-page";
+
+			}
+
+		});
+
+	}
 
 
     // --------------------------------------------------
