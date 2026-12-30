@@ -35,6 +35,43 @@ document.addEventListener("DOMContentLoaded", async function () {
     const siteBase = new URL("../", scriptURL);
 
     console.log("AAGP Site Base:", siteBase.href);
+	
+    /*
+    ----------------------------------------------
+    Correct Shared Component URLs
+    ----------------------------------------------
+    */
+
+    function correctComponentURLs(container) {
+
+        const elements = container.querySelectorAll(
+            'a[href^="/"], img[src^="/"]'
+        );
+
+        elements.forEach(function (element) {
+
+            const attribute = element.tagName === "A"
+                ? "href"
+                : "src";
+
+            const originalPath = element.getAttribute(attribute);
+
+            if (!originalPath) {
+                return;
+            }
+
+            const correctedURL = new URL(
+                originalPath.substring(1),
+                siteBase
+            );
+
+            element.setAttribute(
+                attribute,
+                correctedURL.href
+            );
+
+        });
+    }
 
     /*
     ----------------------------------------------
