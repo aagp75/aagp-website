@@ -389,6 +389,21 @@ document.addEventListener("DOMContentLoaded", async function () {
         highlightResourcesSubmenu();
 
     }
+	
+	// --------------------------------------------------
+	// Load Who We Are submenu when present
+	// --------------------------------------------------
+
+	const whoWeAreSubmenuLoaded = await loadComponent(
+		"who-we-are",
+		"html/submenu-who-we-are.html"
+	);
+
+	if (whoWeAreSubmenuLoaded) {
+
+		highlightResourcesSubmenu();
+
+	}
 
 
     // --------------------------------------------------
